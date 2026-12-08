@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andijon Vokzali | Poyezd chiptalari</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+  <nav class="navbar">
+    <a href="#" class="logo">🚆 ANDIJON<span> VOKZALI</span></a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Bosh sahifa</a>
+      <a href="#tickets">Reyslar</a>
+      <a href="#trains">Poyezdlar</a>
+      <a href="#about">Biz haqimizda</a>
+      <a href="#contact">Aloqa</a>
+    </div>
+
+    <div class="nav-actions">
+      <button id="themeBtn" class="theme-btn" aria-label="Tun/kunduz">🌙</button>
+      <a href="#tickets" class="nav-btn">Chipta olish</a>
+      <button class="menu-btn" id="menuBtn">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="eyebrow">O‘ZBEKISTON TEMIR YO‘LLARI</span>
+    <h1>Sayohatingizni<br><span>biz bilan boshlang!</span></h1>
+    <p>Qulay, xavfsiz va tezkor poyezd sayohati. O‘zingizga mos reysni tanlang.</p>
+    <a href="#tickets" class="primary-btn">Reyslarni ko‘rish →</a>
+  </div>
+
+  <div class="hero-bottom">
+    <span>🚄 Zamonaviy poyezdlar</span>
+    <span>🎫 Qulay chipta tanlash</span>
+    <span>💺 O‘rindiqni tanlash</span>
+  </div>
+</section>
+
+<section class="search-section" id="tickets">
+  <div class="section-heading">
+    <span class="eyebrow">ONLAYN CHIPTA</span>
+    <h2>Sayohatingizni rejalashtiring</h2>
+    <p>Yo‘nalish va sanani tanlab, mavjud namunaviy reyslarni ko‘ring.</p>
+  </div>
+
+  <div class="search-box">
+    <div class="field">
+      <label>📍 Qayerdan</label>
+      <select id="from">
+        <option value="Andijon">Andijon</option>
+        <option value="Toshkent">Toshkent</option>
+        <option value="Samarqand">Samarqand</option>
+        <option value="Buxoro">Buxoro</option>
+        <option value="Namangan">Namangan</option>
+        <option value="Farg‘ona">Farg‘ona</option>
+        <option value="Qo‘qon">Qo‘qon</option>
+        <option value="Jizzax">Jizzax</option>
+        <option value="Qarshi">Qarshi</option>
+        <option value="Urganch">Urganch</option>
+        <option value="Nukus">Nukus</option>
+      </select>
+    </div>
+
+    <button class="swap-btn" id="swapBtn" title="Yo‘nalishni almashtirish">⇄</button>
+
+    <div class="field">
+      <label>🏁 Qayerga</label>
+      <select id="to">
+        <option value="Toshkent">Toshkent</option>
+        <option value="Andijon">Andijon</option>
+        <option value="Samarqand">Samarqand</option>
+        <option value="Buxoro">Buxoro</option>
+        <option value="Namangan">Namangan</option>
+        <option value="Farg‘ona">Farg‘ona</option>
+        <option value="Qo‘qon">Qo‘qon</option>
+        <option value="Jizzax">Jizzax</option>
+        <option value="Qarshi">Qarshi</option>
+        <option value="Urganch">Urganch</option>
+        <option value="Nukus">Nukus</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>📅 Jo‘nash sanasi</label>
+      <input type="date" id="travelDate">
+    </div>
+
+    <div class="field">
+      <label>🚄 Poyezd turi</label>
+      <select id="trainType">
+        <option value="all">Barcha poyezdlar</option>
+        <option value="Afrosiyob">Afrosiyob</option>
+        <option value="Tezyurar">Tez yurar</option>
+        <option value="Oddiy">Oddiy poyezd</option>
+      </select>
+    </div>
+
+    <button class="search-btn" id="searchBtn">Reyslarni qidirish</button>
+  </div>
+
+  <div class="demo-warning">
+    ⚠️ Bu saytdagi jadval va narxlar namoyish uchun. Haqiqiy chipta bron qilinmaydi.
+  </div>
+
+  <div class="results-heading">
+    <h2>Mavjud reyslar</h2>
+    <span id="resultCount">Reyslar ro‘yxati</span>
+  </div>
+
+  <div class="ticket-list" id="ticketList"></div>
+</section>
+
+<section class="train-section" id="trains">
+  <div class="section-heading">
+    <span class="eyebrow">BIZNING POYEZDLAR</span>
+    <h2>Sayohat uchun eng yaxshi tanlov</h2>
+    <p>Turli poyezdlar va qulayliklar bilan tanishing.</p>
+  </div>
+
+  <div class="train-grid">
+    <div class="train-card">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Afrosyab.jpg" alt="Afrosiyob tezyurar poyezdi">
+      <div class="train-info">
+        <span class="tag">TEZ YURAR</span>
+        <h3>Afrosiyob</h3>
+        <p>Yuqori tezlik, qulay o‘rindiqlar va zamonaviy xizmat.</p>
+        <a href="#tickets">Reyslarni ko‘rish →</a>
+      </div>
+    </div>
+
+    <div class="train-card">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hi-speed%20trains%20Afrosiyab%20%28Uzbekistan%29.JPG" alt="O‘zbekiston tezyurar poyezdi">
+      <div class="train-info">
+        <span class="tag">TEZKOR</span>
+        <h3>Tez yurar poyezd</h3>
+        <p>Shaharlar orasida qulay va tezkor sayohat.</p>
+        <a href="#tickets">Reyslarni ko‘rish →</a>
+      </div>
+    </div>
+
+    <div class="train-card">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tashkent%20railway%20station.jpg" alt="Temir yo‘l vokzali">
+      <div class="train-info">
+        <span class="tag">AN'ANAVIY</span>
+        <h3>Oddiy poyezd</h3>
+        <p>Uzoq va yaqin masofalar uchun turli vagonlar.</p>
+        <a href="#tickets">Reyslarni ko‘rish →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="carousel-section">
+  <div class="carousel" id="carousel">
+    <div class="slide active">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Afrosyab.jpg" alt="Afrosiyob">
+      <div class="slide-text">
+        <span>TEZLIK VA QULAYLIK</span>
+        <h2>Afrosiyob bilan<br>yangi manzillar sari</h2>
+        <a href="#tickets">Chipta tanlash →</a>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hi-speed%20trains%20Afrosiyab%20%28Uzbekistan%29.JPG" alt="Tezyurar poyezd">
+      <div class="slide-text">
+        <span>YANGI SAYOHAT</span>
+        <h2>Har bir manzilga<br>qulay safar</h2>
+        <a href="#tickets">Reyslarni ko‘rish →</a>
+      </div>
+    </div>
+
+    <div class="carousel-controls">
+      <button id="prevSlide">❮</button>
+      <button id="nextSlide">❯</button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<section class="about-section" id="about">
+  <div>
+    <span class="eyebrow">ANDIJON VOKZALI</span>
+    <h2>Har bir sayohatning boshlanishi</h2>
+    <p>Bizning saytimiz orqali yo‘nalishlarni ko‘rish, poyezd turini tanlash, vagon va o‘rindiq haqida ma'lumot olish imkoniyati mavjud.</p>
+  </div>
+  <div class="stats">
+    <div><strong>11+</strong><span>Viloyat tanlovi</span></div>
+    <div><strong>3</strong><span>Poyezd turi</span></div>
+    <div><strong>24/7</strong><span>Sayt ishlashi</span></div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <span class="eyebrow">BIZ BILAN BOG‘LANING</span>
+  <h2>Yordam kerakmi?</h2>
+  <p>Rasmiy jadval va chipta ma'lumotlarini temir yo‘l operatoridan tekshiring.</p>
+  <a href="https://railway.uz/" target="_blank" rel="noopener" class="primary-btn">Rasmiy saytga o‘tish ↗</a>
+</section>
+</main>
+
+<footer>
+  <a href="#" class="logo">🚆 ANDIJON<span> VOKZALI</span></a>
+  <p>© 2026 Andijon Vokzali. Namoyish loyihasi.</p>
+  <a href="https://railway.uz/" target="_blank">O‘zbekiston temir yo‘llari</a>
+</footer>
+
+<!-- Buyurtma oynasi -->
+<div class="modal" id="bookingModal">
+  <div class="modal-content">
+    <button class="close-btn" id="closeModal">✕</button>
+    <span class="eyebrow">CHIPTA TANLASH</span>
+    <h2>Sayohat ma'lumotlari</h2>
+    <div id="selectedTrain"></div>
+
+    <form id="bookingForm">
+      <label>Ism familiya</label>
+      <input type="text" id="passenger" placeholder="Ism familiyangiz" required>
+
+      <label>Telefon raqam</label>
+      <input type="tel" id="phone" placeholder="+998 90 123 45 67" required pattern="^\+?[0-9\s()-]{9,20}$">
+
+      <label>Vagon raqami</label>
+      <select id="wagon">
+        <option value="1">1-vagon</option>
+        <option value="2">2-vagon</option>
+        <option value="3">3-vagon</option>
+        <option value="4">4-vagon</option>
+      </select>
+
+      <label>O‘rindiq raqami</label>
+      <select id="seat">
+        <option value="1">1-o‘rindiq</option>
+        <option value="2">2-o‘rindiq</option>
+        <option value="3">3-o‘rindiq</option>
+        <option value="4">4-o‘rindiq</option>
+        <option value="5">5-o‘rindiq</option>
+        <option value="6">6-o‘rindiq</option>
+        <option value="7">7-o‘rindiq</option>
+        <option value="8">8-o‘rindiq</option>
+      </select>
+
+      <button type="submit" class="search-btn">Buyurtmani tasdiqlash</button>
+    </form>
+    <div id="bookingMessage"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
